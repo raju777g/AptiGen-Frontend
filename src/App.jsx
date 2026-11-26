@@ -26,7 +26,7 @@ import ContactUsPage from "./pages/ContactUsPage";
 import AdminPage from "./pages/AdminPage";
 import MockTestsPage from "./pages/MockTestsPage";
 import AdminMockTestsPage from "./pages/AdminMockTestsPage";
-import AdminGeneratePage from "./pages/AdminGeneratePage";
+import AdminGeneratePage from "./pages/AdminGenerateBatchPage";
 import AdminMyTestsPage from "./pages/AdminMyTestsPage";
 import AdminContestPage from "./pages/AdminContestPage";
 import { readActiveTestDraft, clearActiveTestDraft, getActiveTestDraftKey } from "./utils/activeTestDraft";
