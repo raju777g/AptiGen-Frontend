@@ -198,6 +198,7 @@ export default function AdminPage() {
       <nav className="space-y-1.5">
         {[['⌂', 'Overview', 'overview'], ['♙', 'Users', 'users'], ['▥', 'Analytics', 'analytics'], ['♕', 'Contests', 'contests'], ['◌', 'Support', 'support'], ['⚙', 'Settings', 'settings']].map(([icon, label, section]) => <button type="button" key={label} onClick={() => setActiveSection(section)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${activeSection === section ? 'bg-violet-600/40 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}><span className="w-5 text-center text-lg">{icon}</span>{label}</button>)}
       </nav>
+      <button type="button" onClick={() => navigate('/admin/manage-coins')} className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-slate-300 hover:bg-violet-500/15 hover:text-white"><span className="w-5 text-center text-lg">◉</span>Manage Coins</button>
       <div className="my-5 border-t border-white/10" />
       <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[.2em] text-slate-500">Test workflow</p>
       <nav className="space-y-1.5">

@@ -6,6 +6,7 @@ const links = [
   ["/admin/tests", "My Tests"],
   ["/admin/contests", "Add Contest"],
   ["/admin/mock-tests", "Add Mock Test"],
+  ["/admin/manage-coins", "Manage Coins"],
 ];
 
 export default function AdminWorkspaceLayout({ title, children }) {

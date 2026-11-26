@@ -7,6 +7,7 @@ import coin50 from "../assets/buy-coins/coin-50rs.png";
 import coin100 from "../assets/buy-coins/coin-100rs.png";
 import coin500 from "../assets/buy-coins/coin-500rs.png";
 import successPurchaseSound from "../assets/success-purchase.mp3";
+import { api } from "../api/client";
 
 const TIERS = [
   { amount: 10, coins: 100, img: coin10, badge: "Best Value", color: "#ec36be", copy: "Perfect for getting started" },
@@ -31,6 +32,10 @@ export default function BuyCoinsPage() {
   const [amount, setAmount] = useState(10);
   const [status, setStatus] = useState(null);
   const [paymentError, setPaymentError] = useState("");
+  const [giftCode, setGiftCode] = useState("");
+  const [giftMessage, setGiftMessage] = useState("");
+  const [giftError, setGiftError] = useState("");
+  const [claimingGift, setClaimingGift] = useState(false);
   const purchaseInProgress = useRef(false);
   const paymentAttemptId = useRef(0);
   const coinsPreview = Math.max(0, Math.floor(Number(amount) || 0) * 10);
@@ -89,6 +94,13 @@ export default function BuyCoinsPage() {
     }
   };
 
+  const claimGift = async (event) => {
+    event.preventDefault(); setClaimingGift(true); setGiftMessage(""); setGiftError("");
+    try { const { data } = await api.post("/gifts/claim", { code: giftCode }); setGiftMessage(`${data.creditedCoins} coins credited successfully. Your balance is now ${data.balance}.`); setGiftCode(""); await fetchWallet(); }
+    catch (error) { setGiftError(error.response?.data?.message || "Could not claim this gift code."); }
+    finally { setClaimingGift(false); }
+  };
+
   return (
     <div className="buy-coins-page">
       <div className="buy-coins-inner">
@@ -121,6 +133,7 @@ export default function BuyCoinsPage() {
             <div className="buy-package-bottom"><strong>₹{tier.amount}</strong><button disabled={status === "processing"} onClick={() => { setAmount(tier.amount); setStatus(null); setPaymentError(""); handleBuy(tier.amount); }} className={amount === tier.amount ? "selected" : ""}>🛒 &nbsp; Buy Now</button></div>
           </article>)}</div>
         </section>
+        <section className="mx-auto mt-8 max-w-xl rounded-2xl border border-violet-400/40 bg-[#111936]/90 p-5 shadow-xl"><h2 className="text-xl font-bold">Claim a Gift</h2><p className="mt-1 text-sm text-slate-400">Have a gift code? Redeem it for AG Coins.</p><form onSubmit={claimGift} className="mt-4 flex flex-col gap-2 sm:flex-row"><input required className="min-h-12 flex-1 rounded-xl border border-[#343d67] bg-[#121a35] px-4 text-white uppercase outline-none" value={giftCode} onChange={(e) => setGiftCode(e.target.value.toUpperCase())} placeholder="Enter gift code" /><button disabled={claimingGift} className="rounded-xl bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-5 py-3 font-semibold">{claimingGift ? "Claiming…" : "Claim Gift"}</button></form>{giftMessage && <p className="mt-3 rounded-lg bg-emerald-900/50 p-3 text-sm text-emerald-200">{giftMessage}</p>}{giftError && <p className="mt-3 rounded-lg bg-rose-900/50 p-3 text-sm text-rose-200">{giftError}</p>}</section>
         <div className="buy-trust-row"><div><span>ϟ</span><b>Instant Activation<small>Coins credited immediately</small></b></div><div><span>♢</span><b>Secure &amp; Trusted<small>100% safe payments</small></b></div><div><span>▤</span><b>Multiple Payment Options<small>UPI, Cards, Wallets &amp; more</small></b></div><div><span>★</span><b>Value for Learners<small>More practice, better results</small></b></div></div>
       </div>
       <style>{`

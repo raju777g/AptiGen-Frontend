@@ -29,6 +29,7 @@ import AdminMockTestsPage from "./pages/AdminMockTestsPage";
 import AdminGeneratePage from "./pages/AdminGenerateBatchPage";
 import AdminMyTestsPage from "./pages/AdminMyTestsPage";
 import AdminContestPage from "./pages/AdminContestPage";
+import AdminManageCoinsPage from "./pages/AdminManageCoinsPage";
 import { readActiveTestDraft, clearActiveTestDraft, getActiveTestDraftKey } from "./utils/activeTestDraft";
 import { api } from "./api/client";
 import { useTestStore } from "./store/testStore";
@@ -197,6 +198,7 @@ function App() {
         <Route path="/admin/tests" element={user?.role === "ADMIN" ? <AdminMyTestsPage /> : user ? <Navigate to="/dashboard" /> : <Navigate to="/login?admin=1" />} />
         <Route path="/admin/contests" element={user?.role === "ADMIN" ? <AdminContestPage /> : user ? <Navigate to="/dashboard" /> : <Navigate to="/login?admin=1" />} />
         <Route path="/admin/mock-tests" element={user?.role === "ADMIN" ? <AdminMockTestsPage /> : user ? <Navigate to="/dashboard" /> : <Navigate to="/login?admin=1" />} />
+        <Route path="/admin/manage-coins" element={user?.role === "ADMIN" ? <AdminManageCoinsPage /> : user ? <Navigate to="/dashboard" /> : <Navigate to="/login?admin=1" />} />
         <Route
           path="/dashboard"
           element={user?.role === "ADMIN" ? <Navigate to="/admin" /> : user ? <AppShell><DashboardPage /></AppShell> : <Navigate to="/login" />}
